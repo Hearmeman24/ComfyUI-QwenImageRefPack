@@ -4,6 +4,8 @@ An image-only ComfyUI reference manager for Qwen Image 2.1. It accepts up to ten
 
 This pack deliberately does not generate prompts and has no video or audio support. The prompt remains the responsibility of the Qwen workflow's text encoder.
 
+For full workflow descriptions and required models, refer to [Qwen Image 2.1 reference editing](https://hearmemanai.com/comfyui-workflows/qwen-image-2-1-reference/) on hearmemanai.com. To run it on RunPod with every model preinstalled, use the [Qwen Image RunPod template](https://hearmemanai.com/runpod-templates/qwen/).
+
 ## Install
 
 Install from ComfyUI Manager by searching for **Qwen Image References Manager**, or clone it directly:
