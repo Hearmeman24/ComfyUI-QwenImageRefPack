@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-qwenimagerefpack"
 description = "Ten-image reference manager for Qwen Image."
-version = "0.1.0"
+version = "0.2.0"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 
