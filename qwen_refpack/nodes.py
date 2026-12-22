@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib
 import os
-from . import media, refs
+from . import media, refs, shapes
 
 DEFAULT_MAX_REFERENCE_EDGE = 2048
 
@@ -49,5 +49,24 @@ class QwenImageReferencePack:
             outputs[index] = media.load_image(str(refs.reference_path(input_dir, reference.file)), crop=reference.crop, max_edge=max_reference_edge, rotation=reference.rotation, mirror=reference.mirror)
         return tuple(outputs)
 
-NODE_CLASS_MAPPINGS = {"QwenImageReferencePack": QwenImageReferencePack}
-NODE_DISPLAY_NAME_MAPPINGS = {"QwenImageReferencePack": "Qwen Image References Manager"}
+class MatchReferenceShapes:
+    """Pads image_2 onwards to image_1's aspect ratio. Empty inputs stay empty."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {}, "optional": {name: ("IMAGE",) for name in refs.output_names()}}
+
+    RETURN_TYPES = refs.output_types()
+    RETURN_NAMES = refs.output_names()
+    FUNCTION = "match"
+    CATEGORY = "Qwen Image"
+    DESCRIPTION = "Adds white space around images 2-10 so they have the same aspect ratio as image 1. Use it before models that stretch every reference to the first one's shape, such as Ming Image."
+
+    def match(self, **kwargs):
+        images = [kwargs.get(name) for name in refs.output_names()]
+        first = images[0]
+        if first is None: return tuple(images)
+        return (first, *(None if image is None else shapes.pad_to_shape(image, first) for image in images[1:]))
+
+NODE_CLASS_MAPPINGS = {"QwenImageReferencePack": QwenImageReferencePack, "MatchReferenceShapes": MatchReferenceShapes}
+NODE_DISPLAY_NAME_MAPPINGS = {"QwenImageReferencePack": "Qwen Image References Manager", "MatchReferenceShapes": "Match Reference Shapes"}

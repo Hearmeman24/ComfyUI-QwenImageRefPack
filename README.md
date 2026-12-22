@@ -23,6 +23,10 @@ Add **Qwen Image References Manager** from the **Qwen Image** category. Click th
 
 `max_reference_edge` limits the emitted image's longest edge. Set it to `0` to disable downscaling.
 
+### Match Reference Shapes
+
+Some models, such as Ming Image, stretch every reference to the shape of the first one. Put **Match Reference Shapes** between the manager and the model to prevent that. It adds white space around images 2 to 10 until they have image 1's aspect ratio, and never scales or crops them. Empty inputs stay empty.
+
 ## Development
 
 ```bash
